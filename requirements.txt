@@ -1,5 +1,5 @@
-streamlit>=1.36.0
-torch>=2.2.0
+--extra-index-url https://download.pytorch.org/whl/cpustreamlit>=1.36.0
+streamlit>=1.38.0,<1.45.0
 transformers>=4.48.3,<5.0.0
 sentence-transformers>=3.0.0
 faiss-cpu>=1.8.0
