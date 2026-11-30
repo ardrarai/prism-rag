@@ -83,7 +83,9 @@ Each pipeline execution isolates structural variables ($C_{\text{size}}, R_{\tex
 
 Adapted from the Luna encoder architecture, `verify/lettuce.py` wraps `HallucinationDetector(method="transformer", model_path="KRLabsOrg/lettucedetect-base-modernbert-en-v1")`. Given retrieved passages $\mathcal{E} = \{e_1, \dots, e_k\}$, question $q$, and generated response $y$, the token-classification head predicts per-token hallucination probabilities $p_t \in [0, 1]$ over a 4,096-token ModernBERT context window, aggregating contiguous unsupported tokens into character-indexed spans:
 
-$$\mathcal{S} = \left\{ (s_i, e_i, c_i, \text{text}_i) \;\middle\vert{}\; c_i = \frac{1}{\vert{}T_i\vert{}}\sum_{t \in T_i} p_t \ge \tau_{\text{span}} \right\}$$
+```math
+\mathcal{S} = \left\{ (s_i, e_i, c_i, \text{text}_i) \;:\; c_i = \frac{1}{|T_i|}\sum_{t \in T_i} p_t \ge \tau_{\text{span}} \right\}
+```
 
 This pinpoints exact fabricated entities or altered numerical values directly within the rendered response.
 
@@ -93,7 +95,9 @@ Integrated via git subtree in `third_party/veriground` and exposed through `veri
 
 Rather than relying on raw 3-way softmax labels, VeriGround computes a calibrated **Weighted Evidence-Fusion Score**:
 
-$$\text{Verification Score} = \alpha \cdot \text{SemSim} + \beta \cdot P(\text{entail}) - \gamma \cdot P(\text{contradict}) + \delta \cdot \text{EntityOverlap}$$
+```math
+\text{Verification Score} = \alpha \cdot \text{SemSim} + \beta \cdot P(\text{entail}) - \gamma \cdot P(\text{contradict}) + \delta \cdot \text{EntityOverlap}
+```
 
 with calibrated default weights $\alpha = 0.25$, $\beta = 0.45$, $\gamma = 0.35$, and $\delta = 0.15$.
 
@@ -217,7 +221,7 @@ prism-rag/
 ### Step 1: Environment Setup
 
 ```powershell
-git clone [https://github.com/ardrarai/prism-rag.git](https://github.com/ardrarai/prism-rag.git)
+git clone https://github.com/ardrarai/prism-rag.git
 cd prism-rag
 
 python -m venv .venv
@@ -249,9 +253,9 @@ Start the Streamlit application:
 streamlit run app.py
 ```
 
-1. **Tab 1 (`1. Run & Configure`):** Adjust `Chunk Size`, `Retrieval Strategy` (`dense` / `hybrid`), `Top-K`, `Temperature`, and `Prompt Constraint Mode` (`strict` / `cited` / `analytical`) in the sidebar, upload any PDF (or use the built-in `sample.pdf`), and execute queries.
-2. **Tab 2 (`2. Verify (Span + Claim)`):** Audit either the latest Tab 1 output or custom `(question, evidence, answer)` inputs with side-by-side LettuceDetect span highlighting and VeriGround claim-level NLI scoring.
-3. **Tab 3 (`3. Evaluation Logs`):** Inspect exported `open-rag-eval` runs (`eval/results/answers.csv`) or scored TREC-RAG results (`eval/results/eval_results.csv`).
+1. **Tab 1 (Run & Configure):** Adjust `Chunk Size`, `Retrieval Strategy` (`dense` / `hybrid`), `Top-K`, `Temperature`, and `Prompt Constraint Mode` (`strict` / `cited` / `analytical`) in the sidebar, upload any PDF (or use the built-in `sample.pdf`), and execute queries.
+2. **Tab 2 (Verify — Span + Claim):** Audit either the latest Tab 1 output or custom `(question, evidence, answer)` inputs with side-by-side LettuceDetect span highlighting and VeriGround claim-level NLI scoring.
+3. **Tab 3 (Evaluation Logs):** Inspect exported `open-rag-eval` runs (`eval/results/answers.csv`) or scored TREC-RAG results (`eval/results/eval_results.csv`).
 
 ### Step 4: Batch Export & `open-rag-eval` Scoring
 
@@ -298,7 +302,7 @@ This repository unifies original research software and open-source frameworks un
   eprint={2502.17125},
   archivePrefix={arXiv},
   primaryClass={cs.CL},
-  url={[https://arxiv.org/abs/2502.17125](https://arxiv.org/abs/2502.17125)}
+  url={https://arxiv.org/abs/2502.17125}
 }
 
 @inproceedings{kovacs-etal-2026-beyond,
@@ -307,7 +311,7 @@ This repository unifies original research software and open-source frameworks un
   booktitle={Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026)},
   year={2026},
   publisher={Association for Computational Linguistics},
-  url={[https://aclanthology.org/2026.groundlm-1.44/](https://aclanthology.org/2026.groundlm-1.44/)}
+  url={https://aclanthology.org/2026.groundlm-1.44/}
 }
 
 @article{upadhyay2024umbrela,
