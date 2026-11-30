@@ -1,0 +1,21 @@
+query_id,query
+q01,What are the main clinical applications of augmented reality in dentistry?
+q02,How is augmented reality used in dental implant surgery?
+q03,What hardware devices and head-mounted displays are used in dental AR systems?
+q04,What accuracy improvements does augmented reality provide in endodontics?
+q05,How does augmented reality assist in oral and maxillofacial surgery?
+q06,What role does augmented reality play in orthodontics and bracket placement?
+q07,How is augmented reality applied in dental education and preclinical training?
+q08,What tracking and registration methods are used in dental AR navigation?
+q09,What are the reported positional and angular deviation metrics for AR-guided implants?
+q10,How does marker-based tracking compare to markerless tracking in dental AR?
+q11,What imaging modalities such as CBCT are integrated into dental AR workflows?
+q12,What are the ergonomic benefits of using see-through displays during dental procedures?
+q13,What limitations affect real-time overlay accuracy in intraoral environments?
+q14,What latency or calibration challenges are reported in current dental AR systems?
+q15,How does augmented reality improve patient communication and treatment planning in prosthodontics?
+q16,What are the differences between optical see-through and video see-through AR in dentistry?
+q17,What safety or regulatory barriers slow down clinical adoption of dental AR?
+q18,How effective is augmented reality for inferior alveolar nerve block anesthesia training?
+q19,What future research directions are recommended to validate AR in clinical dentistry?
+q20,What are the current research gaps and sample size limitations in dental AR studies?

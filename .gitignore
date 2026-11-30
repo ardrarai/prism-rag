@@ -15,3 +15,8 @@ data/experiments/
 # OS junk
 .DS_Store
 Thumbs.db
+.venv/
+
+cache/
+eval/results/
+.pytest_cache/
