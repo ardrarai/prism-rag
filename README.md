@@ -1,10 +1,10 @@
-# RAG Reliability Lab: Controllable Retrieval-Augmented Generation with Dual-Granularity Hallucination Auditing and Reference-Free Evaluation
+# PrismRAG: Controllable Retrieval-Augmented Generation with Dual-Granularity Hallucination Auditing and Reference-Free Evaluation
 
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B.svg?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Abstract** — Large Language Model (LLM) applications built on Retrieval-Augmented Generation (RAG) are routinely tuned via ad-hoc prompt engineering while upstream pipeline parameters—segmentation boundaries, hybrid lexical-dense retrieval weights, retrieval depth ($k$), and context filtering—remain static and unexamined. Furthermore, single-metric evaluation fails to distinguish *where* an answer hallucinates (token span) from *why* a factual assertion fails (claim-level entailment vs. contradiction). **RAG Reliability Lab** unifies four complementary research components into a single experimental workbench: (1) a parameterized, observable RAG execution engine (**LLM Pipeline Behavior Analysis System**), (2) token-span hallucination localization (**LettuceDetect**), (3) atomic-claim decomposition and weighted NLI fusion (**VeriGround**), and (4) reference-free TREC-RAG standardized export and evaluation (**open-rag-eval**). This technical report details the unified system architecture, mathematical formulations, empirical sensitivity findings, failure mode taxonomy, and reproducible setup.
+> **Abstract** — Large Language Model (LLM) applications built on Retrieval-Augmented Generation (RAG) are routinely tuned via ad-hoc prompt engineering while upstream pipeline parameters—segmentation boundaries, hybrid lexical-dense retrieval weights, retrieval depth ($k$), and context filtering—remain static and unexamined. Furthermore, single-metric evaluation fails to distinguish *where* an answer hallucinates (token span) from *why* a factual assertion fails (claim-level entailment vs. contradiction). **PrismRAG** unifies four complementary research components into a single experimental workbench: (1) a parameterized, observable RAG execution engine (**LLM Pipeline Behavior Analysis System**), (2) token-span hallucination localization (**LettuceDetect**), (3) atomic-claim decomposition and weighted NLI fusion (**VeriGround**), and (4) reference-free TREC-RAG standardized export and evaluation (**open-rag-eval**). This technical report details the unified system architecture, mathematical formulations, empirical sensitivity findings, failure mode taxonomy, and reproducible setup.
 
 ---
 
@@ -36,7 +36,7 @@ In applied RAG deployments, generation errors are frequently misattributed solel
 - **Claim-level conflation:** Binary hallucination flags fail to separate *unsupported* statements (neutral/off-topic evidence) from *explicitly contradicted* statements.
 - **Evaluation fragmentation:** Interactive debugging tools rarely export directly into standardized evaluation schemas (such as TREC-RAG / `open-rag-eval`) for cross-run comparison.
 
-**RAG Reliability Lab** resolves these gaps by coupling an observable, variable-isolating RAG pipeline with dual-granularity post-hoc verification and standardized CSV benchmark export in a single local-first interface.
+**PrismRAG** resolves these gaps by coupling an observable, variable-isolating RAG pipeline with dual-granularity post-hoc verification and standardized CSV benchmark export in a single local-first interface.
 
 ---
 
@@ -175,7 +175,7 @@ Rather than treating pipeline variance as incidental bugs, this framework formal
 ## 6. Repository Structure
 
 ```text
-rag-reliability-lab/
+prism-rag/
 ├── app.py                              # Unified 3-tab Streamlit UI (Run, Dual Verify, Eval Logs)
 ├── pytest.ini                          # Pytest test discovery & root pythonpath config
 ├── requirements.txt                    # Consolidated dependencies (RAG, Transformers, FAISS, Eval)
@@ -217,8 +217,8 @@ rag-reliability-lab/
 ### Step 1: Environment Setup
 
 ```powershell
-git clone [https://github.com/ardrarai/rag-reliability-lab.git](https://github.com/ardrarai/rag-reliability-lab.git)
-cd rag-reliability-lab
+git clone [https://github.com/ardrarai/prism-rag.git](https://github.com/ardrarai/prism-rag.git)
+cd prism-rag
 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
