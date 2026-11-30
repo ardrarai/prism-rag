@@ -25,6 +25,9 @@ from utils.experiment_sweeper import (
 from utils.best_config_selector import select_best_config
 from utils.radar_visualizer import plot_comparison_radar
 
+# DB LOGGING - Updated import
+from utils.db_logger import ExperimentDBLogger
+
 
 # --------------------------------------------------
 # PAGE CONFIG
@@ -171,6 +174,54 @@ def save_file(file):
 
 
 # --------------------------------------------------
+# DB LOGGING - Helper function
+# --------------------------------------------------
+
+def log_to_database(config, result, query, document_name):
+    """Log experiment run to PostgreSQL database."""
+    try:
+        db_logger = ExperimentDBLogger()
+
+        # Prepare config dict for logging
+        config_dict = {
+            'chunking': {
+                'mode': config.chunking_mode,
+                'chunk_size': config.chunk_size,
+                'overlap': config.chunk_overlap
+            },
+            'retrieval': {
+                'strategy': config.retrieval_mode,
+                'top_k': config.top_k
+            },
+            'generation': {
+                'temperature': config.temperature,
+                'prompt_mode': config.prompt_mode
+            },
+            'embedding': {
+                'model': config.embedding_model
+            }
+        }
+
+        db_logger.start_run(config_dict, query, document_name)
+
+        # Log metrics
+        generation_metrics = {
+            'quality_score': result['metrics'].get('richness_score', 0.0),
+            'confidence': result['metrics'].get('confidence', 0.0),
+            'context_utilization': result['debug'].get('context_sentences_used', 0) / max(result['debug'].get('retrieved_count', 1), 1),
+            'context_density': result['debug'].get('filtered_sentence_count', 0) / max(result['debug'].get('retrieved_count', 1), 1)
+        }
+
+        db_logger.log_generation(result['output'], generation_metrics)
+        db_logger.finish_run(result['metrics']['total_latency'] * 1000)  # Convert to ms
+
+        return True
+    except Exception as e:
+        print(f"⚠️ Database logging failed: {e}")
+        return False
+
+
+# --------------------------------------------------
 # RUN EXECUTION
 # --------------------------------------------------
 
@@ -214,7 +265,14 @@ if run_button:
             with st.expander("Generated Output"):
                 st.write(result["output"])
 
+            # Log to file-based system
             log_single_run(config_A, result)
+
+            # DB LOGGING - Log to PostgreSQL
+            doc_name = uploaded_file.name if uploaded_file else "unknown.pdf"
+            db_success = log_to_database(config_A, result, query, doc_name)
+            if db_success:
+                st.success("📊 Experiment logged to database")
 
         else:
             st.warning("Batch mode execution configured. (Ensure sweep logic is implemented)")

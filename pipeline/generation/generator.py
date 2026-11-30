@@ -1,3 +1,5 @@
+import time
+
 # --------------------------------------------
 # OPTIONAL OLLAMA IMPORT
 # --------------------------------------------
@@ -12,47 +14,49 @@ except ImportError:
 # MAIN GENERATION FUNCTION
 # --------------------------------------------
 
-def generate_answer(context, query, mode="conservative"):
+def generate_answer(query, context, temperature=0.2, prompt_mode="conservative"):
     """
-    Generates answer using:
-    - Ollama (local)
-    - Fallback (cloud-safe)
+    ALWAYS returns:
+    (output, generation_time)
     """
 
-    # -----------------------------
-    # LOCAL (OLLAMA)
-    # -----------------------------
+    start = time.time()
+
+    # ---------------- PROMPT CONTROL ----------------
+    if prompt_mode == "creative":
+        system_prompt = "Generate diverse and exploratory research insights."
+    elif prompt_mode == "structured":
+        system_prompt = "Provide structured bullet-point research gaps."
+    else:
+        system_prompt = "Be precise and grounded in context."
+
+    # ---------------- OLLAMA ----------------
     if OLLAMA_AVAILABLE:
         try:
             response = ollama.chat(
                 model="phi3:mini",
                 messages=[
-                    {"role": "system", "content": "You are a precise research assistant."},
+                    {"role": "system", "content": system_prompt},
                     {"role": "user", "content": f"Context:\n{context}\n\nQuestion:\n{query}"}
                 ]
             )
-            return response["message"]["content"]
+
+            output = response["message"]["content"]
 
         except Exception:
-            pass  # fallback if ollama fails
+            output = fallback_generate(context, query)
 
-    # -----------------------------
-    # FALLBACK (DEPLOYMENT SAFE)
-    # -----------------------------
-    return fallback_generate(context, query, mode)
+    else:
+        output = fallback_generate(context, query)
+
+    return output, time.time() - start
 
 
 # --------------------------------------------
-# FALLBACK GENERATION
+# FALLBACK
 # --------------------------------------------
 
-def fallback_generate(context, query, mode):
-    """
-    Lightweight deterministic fallback.
-    Ensures system runs without LLM dependency.
-    """
-
-    # Simple heuristic output (clean, not garbage)
+def fallback_generate(context, query):
     context_preview = context[:500] if isinstance(context, str) else str(context)
 
     return f"""
@@ -61,10 +65,9 @@ def fallback_generate(context, query, mode):
 Query:
 {query}
 
-Observed Context (truncated):
+Context (truncated):
 {context_preview}
 
 Note:
-LLM generation is disabled in this environment.
-This output reflects retrieved signals without generative synthesis.
+LLM unavailable → returning structured context summary.
 """
